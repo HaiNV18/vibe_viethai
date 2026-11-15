@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Kiến Trúc & Bất Động Sản - Three.js Viewer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D WebGL Canvas Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Top Header & Environment Controls -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">🏠</div>
+      <div class="brand-text">
+        <h1>3D ArchiView</h1>
+        <p>Mô phỏng Kiến trúc Bất động sản 3D (Three.js)</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="control-group" role="group" aria-label="Hiệu ứng thời tiết">
+        <button class="btn-tool active" data-weather="sunny" title="Thời tiết nắng đẹp">🌤️ Nắng</button>
+        <button class="btn-tool" data-weather="rain" title="Hiệu ứng trời mưa">🌧️ Mưa</button>
+        <button class="btn-tool" data-weather="snow" title="Hiệu ứng tuyết rơi">❄️ Tuyết</button>
+      </div>
+      <div class="control-group" role="group" aria-label="Thời gian ánh sáng">
+        <button class="btn-tool active" data-time="day" title="Ánh sáng ban ngày">☀️ Ban ngày</button>
+        <button class="btn-tool" data-time="sunset" title="Ánh sáng hoàng hôn">🌅 Hoàng hôn</button>
+        <button class="btn-tool" data-time="night" title="Ánh sáng ban đêm">🌙 Ban đêm</button>
+      </div>
+      <div class="control-group">
+        <button class="btn-tool active" id="btn-character" title="Điều khiển người đi bộ (WASD / Phím mũi tên)">🚶 Người đi bộ</button>
+        <button class="btn-tool" id="btn-cam-view" title="Đổi góc nhìn Thứ 3 / Thứ 1 (Phím V)">👁️ Góc nhìn: Thứ 3</button>
+        <button class="btn-tool" id="btn-interior" title="Mở/Đóng tường để xem nội thất bên trong">🚪 Xem nội thất</button>
+      </div>
+      <div class="control-group">
+        <button class="btn-tool btn-danger" id="btn-fire" title="Bật/Tắt hiệu ứng cháy nhà">🔥 Cháy nhà</button>
+        <button class="btn-tool" id="btn-autorotate" title="Tự động xoay 360 độ">🔄 Tự xoay</button>
+        <button class="btn-tool" id="btn-wireframe" title="Chế độ khung dây kỹ thuật">📐 Khung dây</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Property Information & Camera Presets Panel -->
+  <aside class="info-panel">
+    <span class="info-badge" id="info-badge">Công trình Giáo dục - ĐHQG-HCM</span>
+    <h2 id="info-title">Đại học Khoa học Tự nhiên TPHCM</h2>
+    <p class="info-desc" id="info-desc">
+      Mô phỏng 3D Tòa nhà I Trường Đại học Khoa học Tự nhiên (ĐHQG-HCM) với sảnh chính 4 trụ lớn màu cam đất, lam bê tông đan chéo hình thoi, khối tháp 11 tầng ban công màu vàng kem kèm lam chắn nắng và hàng rào đặc trưng.
+    </p>
+
+    <div class="ref-image-box" id="ref-image-box">
+      <div class="ref-image-label">📸 Ảnh mẫu đối chiếu thực tế</div>
+      <img id="ref-image" src="img/dai-hoc-khoa-hoc-tu-nhien-dhqg-tphcm.jpg" alt="Đại học Khoa học Tự nhiên TPHCM" />
+    </div>
+
+    <div class="specs-grid">
+      <div class="spec-item">
+        <span class="spec-label">Diện tích sàn</span>
+        <span class="spec-value" id="spec-area">16,800 m²</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Quy mô</span>
+        <span class="spec-value" id="spec-floors">11 Tầng + Khối đế</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Phong cách</span>
+        <span class="spec-value" id="spec-style">Kiến trúc Học thuật</span>
+      </div>
+      <div class="spec-item">
+        <span class="spec-label">Vị trí / Giá</span>
+        <span class="spec-value" id="spec-price">227 Nguyễn Văn Cừ</span>
+      </div>
+    </div>
+
+    <div class="camera-presets-title">Góc nhìn nhanh (Camera)</div>
+    <div class="camera-presets">
+      <button class="btn-preset" data-cam="default">🎥 Góc phối cảnh</button>
+      <button class="btn-preset" data-cam="front">🏛️ Góc theo ảnh mẫu</button>
+      <button class="btn-preset" data-cam="side">📐 Góc mặt bên</button>
+      <button class="btn-preset" data-cam="top">🦅 Nhìn từ trên cao</button>
+    </div>
+  </aside>
+
+  <!-- Character & Mouse Controls Hint + On-Screen D-Pad -->
+  <div class="controls-hint">
+    <div class="dpad-container">
+      <button class="dpad-btn dpad-up" data-move="forward" title="Đi tới (W / ↑)">▲</button>
+      <button class="dpad-btn dpad-left" data-move="left" title="Sang trái (A / ←)">◄</button>
+      <button class="dpad-btn dpad-down" data-move="backward" title="Đi lùi (S / ↓)">▼</button>
+      <button class="dpad-btn dpad-right" data-move="right" title="Sang phải (D / →)">►</button>
+    </div>
+    <div class="hint-lines">
+      <div><strong>W, A, S, D / Mũi tên:</strong> Điều khiển người đi bộ</div>
+      <div><strong>Shift:</strong> Chạy nhanh | <strong>Space:</strong> Nhảy | <strong>V:</strong> Đổi góc nhìn</div>
+      <div><strong>Chuột trái + Kéo:</strong> Xoay góc nhìn | <strong>Lăn chuột:</strong> Zoom</div>
+      <div id="player-status-badge" class="status-badge">📍 Đang ở: Ngoài sân (Đi vào cửa chính để xem nội thất)</div>
+    </div>
+  </div>
+
+  <!-- Bottom House Type Selector Dock -->
+  <nav class="bottom-dock" aria-label="Chọn loại nhà 3D">
+    <div class="house-card active" data-house="dh-khtn">
+      <div class="card-icon">🎓</div>
+      <div class="card-info">
+        <h3>Đại học Khoa học Tự nhiên TPHCM</h3>
+        <span>Tòa nhà I - ĐHQG-HCM</span>
+      </div>
+    </div>
+
+    <div class="house-card" data-house="nha-1-tang">
+      <div class="card-icon">🏡</div>
+      <div class="card-info">
+        <h3>Nhà 1 tầng</h3>
+        <span>Biệt thự vườn mái Nhật</span>
+      </div>
+    </div>
+
+    <div class="house-card" data-house="nha-2-tang">
+      <div class="card-icon">🏘️</div>
+      <div class="card-info">
+        <h3>Nhà 2 tầng</h3>
+        <span>Biệt thự hiện đại chữ L</span>
+      </div>
+    </div>
+
+    <div class="house-card" data-house="nha-kieu-nhat">
+      <div class="card-icon">⛩️</div>
+      <div class="card-info">
+        <h3>Nhà kiểu Nhật</h3>
+        <span>Gỗ Minka & Hồ cá Koi</span>
+      </div>
+    </div>
+
+    <div class="house-card" data-house="nha-chung-cu">
+      <div class="card-icon">🏢</div>
+      <div class="card-info">
+        <h3>Nhà chung cư</h3>
+        <span>Tòa tháp 15 tầng</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Three.js & OrbitControls via CDN (No Backend Required) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="houses.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
