@@ -1,0 +1,4 @@
+.env
+*.env
+travel/env.txt
+node_modules/

@@ -5,15 +5,15 @@ export const WeatherWidget = {
     return `
       <div class="card weather-widget-card">
         <div class="weather-widget-header">
-          <h3><i class="fa-solid fa-cloud-sun" style="color:var(--accent-color);"></i> Tra Cứu Thời Tiết Điểm Đến</h3>
-          <p style="font-size:var(--font-xs); color:var(--text-muted);">Cập nhật nhiệt độ & thời tiết hiện tại qua Open-Meteo API</p>
+          <h3><i class="fa-solid fa-cloud-sun" style="color:var(--accent-color);"></i> Dự Báo Thời Tiết 5 Ngày Điểm Đến</h3>
+          <p style="font-size:var(--font-xs); color:var(--text-muted);">Cập nhật dữ liệu trực tiếp từ OpenWeatherMap API (Phía Backend)</p>
         </div>
 
         <form id="weather-search-form" class="weather-search-form">
           <div style="display:flex; gap:var(--spacing-2);">
-            <input type="text" id="weather-city-input" class="form-control" placeholder="Nhập tên thành phố (Vd: Hà Nội, Đà Nẵng, Tokyo...)" required>
+            <input type="text" id="weather-city-input" class="form-control" placeholder="Nhập tên thành phố (Ví dụ: Hà Nội, Đà Nẵng, Tokyo...)" required>
             <button type="submit" class="btn btn-primary" id="weather-search-btn">
-              <i class="fa-solid fa-magnifying-glass"></i> Xem
+              <i class="fa-solid fa-magnifying-glass"></i> Xem thời tiết
             </button>
           </div>
         </form>
@@ -26,22 +26,13 @@ export const WeatherWidget = {
           <button type="button" class="btn-quick-city" data-city="Phú Quốc">Phú Quốc</button>
           <button type="button" class="btn-quick-city" data-city="Nha Trang">Nha Trang</button>
           <button type="button" class="btn-quick-city" data-city="Sapa">Sapa</button>
-          <button type="button" class="btn-quick-city" data-city="Đà Lạt">Đà Lạt</button>
+          <button type="button" class="btn-quick-city" data-city="Tokyo">Tokyo</button>
         </div>
 
         <div id="weather-result-box" class="weather-result-box">
-          <div class="weather-display-card">
-            <div class="weather-temp-info">
-              <i class="fa-solid fa-sun weather-main-icon" id="w-icon"></i>
-              <div>
-                <div class="weather-temp" id="w-temp">--°C</div>
-                <div class="weather-city-name" id="w-city">Vui lòng nhập tên thành phố</div>
-              </div>
-            </div>
-            <div class="weather-meta-info">
-              <div class="weather-desc" id="w-desc">--</div>
-              <div class="weather-wind" id="w-wind"><i class="fa-solid fa-wind"></i> Sức gió: -- km/h</div>
-            </div>
+          <div style="text-align:center; padding:var(--spacing-4); color:var(--text-muted);">
+            <i class="fa-solid fa-cloud-sun" style="font-size:32px; color:var(--primary-color); opacity:0.6;"></i>
+            <p style="font-size:var(--font-sm); margin-top:var(--spacing-2);">Nhập tên thành phố hoặc chọn điểm đến gợi ý để xem dự báo 5 ngày.</p>
           </div>
         </div>
       </div>
@@ -63,33 +54,62 @@ export const WeatherWidget = {
     if (!resultBox) return;
 
     resultBox.innerHTML = `
-      <div style="text-align:center; padding:var(--spacing-4); color:var(--text-muted);">
-        <i class="fa-solid fa-spinner fa-spin" style="font-size:24px; color:var(--primary-color);"></i>
-        <p style="font-size:var(--font-xs); margin-top:var(--spacing-2);">Đang nạp dữ liệu thời tiết...</p>
+      <div style="text-align:center; padding:var(--spacing-6); color:var(--text-muted);">
+        <i class="fa-solid fa-spinner fa-spin" style="font-size:28px; color:var(--primary-color);"></i>
+        <p style="font-size:var(--font-sm); margin-top:var(--spacing-2);">Đang nạp dự báo thời tiết 5 ngày từ OpenWeatherMap backend...</p>
       </div>
     `;
 
     try {
-      const data = await WeatherService.getWeatherByCity(cityName);
-      resultBox.innerHTML = `
-        <div class="weather-display-card">
-          <div class="weather-temp-info">
-            <i class="fa-solid ${data.iconClass} weather-main-icon" style="color:var(--accent-hover);"></i>
-            <div>
-              <div class="weather-temp">${data.temp}°C</div>
-              <div class="weather-city-name">${data.city}, ${data.country}</div>
+      const data = await WeatherService.get5DayForecast(cityName);
+      
+      const forecastHtml = data.forecast.map((item, index) => {
+        const isToday = index === 0;
+        const iconElement = item.iconUrl 
+          ? `<img src="${item.iconUrl}" alt="${item.description}" class="weather-5day-icon-img" />`
+          : `<i class="fa-solid ${item.iconClass} weather-5day-fa-icon"></i>`;
+
+        return `
+          <div class="weather-day-card ${isToday ? 'today' : ''}">
+            <div class="weather-day-header">
+              <span class="weather-day-title">${isToday ? 'Hôm Nay' : item.dayName}</span>
+              ${isToday ? '<span class="badge badge-primary">Hiện tại</span>' : ''}
+            </div>
+            <div class="weather-day-body">
+              <div class="weather-icon-wrapper">
+                ${iconElement}
+              </div>
+              <div class="weather-day-temp">${item.temp}°C</div>
+              <div class="weather-day-range">${item.tempMin}°C ~ ${item.tempMax}°C</div>
+              <div class="weather-day-desc" title="${item.description}">
+                ${item.description}
+              </div>
+            </div>
+            <div class="weather-day-footer">
+              <div><i class="fa-solid fa-droplet" style="color:#0284c7;"></i> ${item.humidity}%</div>
+              <div><i class="fa-solid fa-wind" style="color:#64748b;"></i> ${item.windSpeed} km/h</div>
             </div>
           </div>
-          <div class="weather-meta-info">
-            <div class="weather-desc"><i class="fa-solid fa-circle-info"></i> ${data.description}</div>
-            <div class="weather-wind"><i class="fa-solid fa-wind"></i> Tốc độ gió: ${data.windspeed} km/h</div>
+        `;
+      }).join('');
+
+      resultBox.innerHTML = `
+        <div class="weather-forecast-container">
+          <div class="weather-forecast-header">
+            <h4><i class="fa-solid fa-location-dot" style="color:var(--primary-color);"></i> Thời tiết 5 ngày tới tại <strong>${data.city}, ${data.country}</strong></h4>
+            <span class="badge badge-outline"><i class="fa-solid fa-check-circle" style="color:var(--success-color);"></i> OpenWeatherMap Verified</span>
+          </div>
+
+          <div class="weather-5day-grid">
+            ${forecastHtml}
           </div>
         </div>
       `;
     } catch (err) {
       resultBox.innerHTML = `
-        <div style="background:#f8d7da; color:var(--danger-color); padding:var(--spacing-3); border-radius:var(--radius-sm); font-size:var(--font-xs); text-align:center;">
-          <i class="fa-solid fa-circle-exclamation"></i> ${err.message || 'Không thể lấy dữ liệu thời tiết.'}
+        <div style="background:#fee2e2; color:var(--danger-color); padding:var(--spacing-4); border-radius:var(--radius-md); font-size:var(--font-sm); text-align:center; border: 1px solid #fca5a5;">
+          <i class="fa-solid fa-circle-exclamation" style="font-size:20px; margin-bottom:var(--spacing-1);"></i>
+          <div><strong>Không thể tải dự báo thời tiết:</strong> ${err.message || 'Lỗi kết nối máy chủ.'}</div>
         </div>
       `;
     }
@@ -117,7 +137,7 @@ export const WeatherWidget = {
       });
     });
 
-    // Default load Hà Nội
+    // Mặc định nạp thời tiết 5 ngày cho Hà Nội
     this.loadWeatherForCity('Hà Nội');
   }
 };

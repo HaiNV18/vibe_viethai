@@ -674,3 +674,124 @@
   color: var(--accent-color);
 }
 
+/* 5-Day Weather Forecast Component */
+.weather-forecast-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.weather-forecast-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px dashed #cbd5e1;
+  padding-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-2);
+}
+
+.weather-forecast-header h4 {
+  font-size: var(--font-base);
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.weather-5day-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: var(--spacing-3);
+}
+
+.weather-day-card {
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all var(--transition-fast);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.weather-day-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.weather-day-card.today {
+  border: 2px solid var(--primary-color);
+  background: #f0f7ff;
+}
+
+.weather-day-header {
+  margin-bottom: var(--spacing-2);
+}
+
+.weather-day-title {
+  font-size: var(--font-xs);
+  font-weight: 700;
+  color: var(--text-main);
+  display: block;
+}
+
+.weather-icon-wrapper {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.weather-5day-icon-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.weather-5day-fa-icon {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.weather-day-temp {
+  font-size: var(--font-xl);
+  font-weight: 800;
+  color: var(--primary-color);
+  line-height: 1.1;
+}
+
+.weather-day-range {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.weather-day-desc {
+  font-size: 11px;
+  color: var(--text-main);
+  font-weight: 500;
+  margin: var(--spacing-2) 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.weather-day-footer {
+  font-size: 10px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-top: 1px solid var(--bg-color);
+  padding-top: 6px;
+  margin-top: auto;
+}
+
+
