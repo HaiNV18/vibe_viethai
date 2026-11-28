@@ -1,0 +1,53 @@
+ChatGpt
+Tôi muốn tạo website chat. Hãy tạo các file .MD
+
+Tên project: VibeChat
+Giao diện: giống Telegram
+Database: Aiven
+
+Chức năng:
+Đăng nhập
+Đăng ký tài khoản
+Tài khoản này tìm tài khoản khác bằng email và username
+2 bên chat với nhau, gửi sticker
+Tạo group chat, điều kiện: group tối thiểu 3 người
+
+Table chat_account
+Email: admin1@gmail.com
+Username: admin1
+Password: 123456
+
+Email: user1@gmail.com
+Username: user1
+Password: 123456
+
+Email: user2@gmail.com
+Username: user2
+Password: 123456
+
+Email: user3@gmail.com
+Username: user3
+Password: 123456
+
+Tạo 1 menu upload sticker chỉ có admin mới nhìn thấy. Tương lai sẽ làm chức năng upload sticker
+
+=========================
+Tôi muốn chức năng upload sticker.
+Tôi download sticker nào đó trên mạng. Sau đó upload lên web. Web sẽ áp dụng sticker đó cho tất cả chat.
+Chỉ có tài khoản admin mới được upload sticker
+
+=========================
+ChatGpt
+Hãy hướng dẫn cách bảo mật các đoạn chat.
+Cách Telegram bảo mật như thế nào?
+
+=========================
+Tôi muốn khi hủy group chat, trong database, group và toàn bộ đoạn chat sẽ bị xóa vật lý. Nghĩa là dùng lệnh DELETE xóa hết.
+
+=========================
+ChatGpt
+Khi user upload ảnh, các hình ảnh được lưu ở đâu?
+
+
+
+

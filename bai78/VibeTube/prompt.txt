@@ -1,0 +1,38 @@
+Tôi muốn tạo app di động
+
+Tên app: VibeTube
+Framework: React Native
+Database: SQLite
+Giao diện: trắng và đỏ #FF0000
+
+App có chức năng:
+Xem video giống YouTube
+Video tạm thời lấy từ trên YouTube
+Xem kênh YouTube
+Tìm kiếm video
+Xem thông tin cá nhân
+
+Hãy dùng 5 video từ các kênh sau:
+PewDiePie
+LoL Esports
+MrBeast
+
+========
+Chạy chương trình bằng cách
+
+# Khởi chạy Expo Dev Server (quét QR bằng Expo Go trên Android/iOS)
+npx expo start
+
+# Hoặc chạy trực tiếp theo nền tảng
+npm run android
+npm run ios
+npm run web
+
+
+
+Khi tôi dùng lệnh npx expo start, một mã QR xuất hiện
+Scan the QR code above to open in Expo Go.
+Mã QR này là gì? Có cách nào để tôi xem trên điện thoại không?
+
+
+

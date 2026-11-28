@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchiView 3D — Trình Xem Kiến Trúc Nhà 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar chọn mẫu nhà & thông số kiến trúc -->
+    <aside class="sidebar" aria-label="Danh sách loại nhà 3D">
+      <div class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10.5z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ArchiView 3D</h1>
+          <p class="brand-subtitle">Mô hình kiến trúc tương tác</p>
+        </div>
+      </div>
+
+      <section class="section-block">
+        <h2 class="section-label">Chọn loại công trình</h2>
+        <div class="house-list" role="listbox" aria-label="Các loại nhà">
+          <button type="button" class="house-card active" data-house="hogwarts" role="option" aria-selected="true">
+            <span class="house-icon" aria-hidden="true">🏰</span>
+            <div class="house-card-info">
+              <span class="house-card-name">Trường Hogwarts</span>
+              <span class="house-card-meta">Lâu đài Gothic & Hồ Đen • 12.000 m²</span>
+            </div>
+            <span class="house-badge badge-magic">Phép thuật</span>
+          </button>
+
+          <button type="button" class="house-card" data-house="house1" role="option" aria-selected="false">
+            <span class="house-icon" aria-hidden="true">🏡</span>
+            <div class="house-card-info">
+              <span class="house-card-name">Nhà 1 tầng</span>
+              <span class="house-card-meta">Biệt thự sân vườn • 140 m²</span>
+            </div>
+            <span class="house-badge">Mới</span>
+          </button>
+
+          <button type="button" class="house-card" data-house="house2" role="option" aria-selected="false">
+            <span class="house-icon" aria-hidden="true">🏠</span>
+            <div class="house-card-info">
+              <span class="house-card-name">Nhà 2 tầng</span>
+              <span class="house-card-meta">Villa hiện đại chữ L • 260 m²</span>
+            </div>
+            <span class="house-badge">Phổ biến</span>
+          </button>
+
+          <button type="button" class="house-card" data-house="japanese" role="option" aria-selected="false">
+            <span class="house-icon" aria-hidden="true">🏯</span>
+            <div class="house-card-info">
+              <span class="house-card-name">Nhà kiểu Nhật</span>
+              <span class="house-card-meta">Minka & Vườn Thiền • 185 m²</span>
+            </div>
+            <span class="house-badge">Zen</span>
+          </button>
+
+          <button type="button" class="house-card" data-house="apartment" role="option" aria-selected="false">
+            <span class="house-icon" aria-hidden="true">🏢</span>
+            <div class="house-card-info">
+              <span class="house-card-name">Nhà chung cư</span>
+              <span class="house-card-meta">Tòa tháp 8 tầng & Penthouse</span>
+            </div>
+            <span class="house-badge">Cao tầng</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Thông tin chi tiết căn nhà đang chọn -->
+      <section class="section-block details-card" aria-live="polite">
+        <div class="details-header">
+          <h2 id="detail-title" class="detail-title">Nhà 1 tầng — Garden Bungalow</h2>
+          <span id="detail-style" class="detail-tag">Hiện đại nhiệt đới</span>
+        </div>
+        <p id="detail-desc" class="detail-desc">
+          Thiết kế không gian mở kết nối trực tiếp với sân vườn và hồ bơi, tối ưu ánh sáng tự nhiên với hệ cửa kính lớn và hiên gỗ thư giãn.
+        </p>
+
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">Diện tích sàn</span>
+            <strong id="spec-area" class="spec-value">140 m²</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Số tầng</span>
+            <strong id="spec-floors" class="spec-value">1 tầng + Mái dốc</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Công năng</span>
+            <strong id="spec-rooms" class="spec-value">3 PN • 2 WC • Hồ bơi</strong>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Hướng & Kích thước</span>
+            <strong id="spec-size" class="spec-value">14m × 12m</strong>
+          </div>
+        </div>
+
+        <div class="features-section">
+          <h3 class="section-label">Điểm nhấn kiến trúc</h3>
+          <ul id="detail-features" class="feature-list">
+            <li>Hồ bơi tràn viền kèm ghế tắm nắng</li>
+            <li>Hiên gỗ ngoài trời & Gara ô tô có mái che</li>
+            <li>Hệ thống cửa kính chạm trần thông thoáng</li>
+          </ul>
+        </div>
+
+        <div id="ref-gallery" class="ref-gallery">
+          <h3 class="section-label">Ảnh gốc tham chiếu (folder images)</h3>
+          <div class="ref-thumbs">
+            <img src="images/hogwarts-school-1.webp" alt="Hogwarts góc nhìn Hồ Đen" class="ref-img" loading="lazy" />
+            <img src="images/hogwarts-school-2.png" alt="Hogwarts toàn cảnh quần thể lâu đài" class="ref-img" loading="lazy" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Điều khiển Nhân vật 3D Goku -->
+      <section class="section-block goku-panel">
+        <div class="goku-header">
+          <img src="images/goku.jpg" alt="Mẫu nhân vật Goku 3D" class="goku-avatar" />
+          <div class="goku-header-info">
+            <h2 class="section-label">Nhân vật điều khiển: Goku</h2>
+            <p class="goku-status" id="goku-status-text">📍 Đang ở: Sân ngoài trời</p>
+          </div>
+        </div>
+        <div class="toggle-grid">
+          <button type="button" id="btn-follow-goku" class="toggle-btn active" aria-pressed="true">
+            <span>🎥 Camera theo Goku</span>
+          </button>
+          <button type="button" id="btn-goku-inside" class="toggle-btn">
+            <span>🚪 Đi vào trong nhà</span>
+          </button>
+          <button type="button" id="btn-goku-outside" class="toggle-btn">
+            <span>🌳 Ra ngoài sân</span>
+          </button>
+          <button type="button" id="btn-goku-pose" class="toggle-btn" aria-pressed="false">
+            <span>🥋 Tư thế Võ & Khí</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Điều khiển môi trường, thời tiết & chế độ hiển thị -->
+      <section class="section-block controls-panel">
+        <h2 class="section-label">Hiệu ứng thời tiết</h2>
+        <div class="segmented-control weather-control" role="group" aria-label="Hiệu ứng thời tiết">
+          <button type="button" class="seg-btn weather-btn active" data-weather="sunny">☀️ Nắng</button>
+          <button type="button" class="seg-btn weather-btn" data-weather="rainy">🌧️ Mưa</button>
+          <button type="button" class="seg-btn weather-btn" data-weather="snowy">❄️ Tuyết</button>
+        </div>
+
+        <h2 class="section-label">Thời gian & Ánh sáng</h2>
+        <div class="segmented-control time-control" role="group" aria-label="Thời gian trong ngày">
+          <button type="button" class="seg-btn time-btn active" data-time="day">☀️ Ban ngày</button>
+          <button type="button" class="seg-btn time-btn" data-time="sunset">🌅 Hoàng hôn</button>
+          <button type="button" class="seg-btn time-btn" data-time="night">🌙 Ban đêm</button>
+        </div>
+
+        <h2 class="section-label">Chế độ khảo sát 3D</h2>
+        <div class="toggle-grid">
+          <button type="button" id="btn-cutaway" class="toggle-btn" aria-pressed="false">
+            <span>🔍 Mở mái xem nội thất</span>
+          </button>
+          <button type="button" id="btn-autorotate" class="toggle-btn" aria-pressed="false">
+            <span>🔄 Tự động xoay 360°</span>
+          </button>
+          <button type="button" id="btn-labels" class="toggle-btn active" aria-pressed="true">
+            <span>🏷️ Nhãn chú thích 3D</span>
+          </button>
+          <button type="button" id="btn-wireframe" class="toggle-btn" aria-pressed="false">
+            <span>📐 Khung dây kỹ thuật</span>
+          </button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Khu vực Canvas 3D chính -->
+    <main class="viewport-container">
+      <canvas id="three-canvas" aria-label="Mô hình 3D kiến trúc nhà"></canvas>
+
+      <!-- Overlay nhãn chú thích 3D (Hotspots) -->
+      <div id="labels-container" class="labels-layer" aria-hidden="true"></div>
+
+      <!-- Thanh công cụ góc nhìn nhanh (Camera Presets) -->
+      <div class="floating-toolbar" role="toolbar" aria-label="Góc nhìn camera">
+        <span class="toolbar-label">Góc nhìn:</span>
+        <button type="button" class="cam-btn active" data-cam="iso">Góc phối cảnh</button>
+        <button type="button" class="cam-btn" data-cam="front">Mặt chính diện</button>
+        <button type="button" class="cam-btn" data-cam="side">Mặt bên</button>
+        <button type="button" class="cam-btn" data-cam="top">Từ trên cao</button>
+        <button type="button" class="cam-btn" data-cam="Reset" id="btn-reset-cam" title="Đặt lại góc nhìn mặc định">Đặt lại</button>
+      </div>
+
+      <!-- Bộ nút điều khiển di chuyển Goku trên màn hình (D-Pad) -->
+      <div class="goku-dpad" aria-label="Điều khiển di chuyển Goku">
+        <div class="dpad-title">Điều khiển Goku (WASD / Phím mũi tên)</div>
+        <div class="dpad-grid">
+          <button type="button" class="dpad-btn" data-move="up" title="Bay lên / Nhảy (Space)">🛫 Bay</button>
+          <button type="button" class="dpad-btn" data-move="forward" title="Tiến lên (W / ↑)">▲</button>
+          <button type="button" class="dpad-btn" data-move="down" title="Hạ xuống (C)">🛬 Hạ</button>
+          <button type="button" class="dpad-btn" data-move="left" title="Sang trái (A / ←)">◀</button>
+          <button type="button" class="dpad-btn" data-move="backward" title="Lùi lại (S / ↓)">▼</button>
+          <button type="button" class="dpad-btn" data-move="right" title="Sang phải (D / →)">▶</button>
+        </div>
+      </div>
+
+      <!-- Hướng dẫn thao tác chuột / bàn phím -->
+      <div class="interaction-hint">
+        <span>⌨️ <strong>WASD / Mũi tên:</strong> Di chuyển Goku</span>
+        <span class="divider">•</span>
+        <span><strong>Space / C:</strong> Bay lên / Hạ xuống</span>
+        <span class="divider">•</span>
+        <span>🖱️ <strong>Chuột trái & Con lăn:</strong> Xoay & Thu phóng góc nhìn</span>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="app.js"></script>
+</body>
+</html>

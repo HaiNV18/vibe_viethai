@@ -1,0 +1,13 @@
+# Environment & generated runtime config
+.env
+.env.local
+.env.*.local
+js/config/runtime-config.js
+supabase.txt
+supabase/supabase.txt
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

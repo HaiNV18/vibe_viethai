@@ -1,0 +1,27 @@
+Tạo folder 3d-bds
+
+Prompt 1: 
+Tôi muốn làm 1 trang web xem đồ họa 3D của các căn nhà.
+Ngôn ngữ: HTML CSS JavaScript, không có backend
+Đồ họa được làm bằng Three.js, có thể xoay góc nhìn
+
+Các loại nhà
+Nhà 1 tầng
+Nhà 2 tầng
+Nhà kiểu Nhật
+Nhà chung cư
+
+
+
+Copy hình DHKHTN vào folder img
+
+Prompt 2: 
+Hãy tạo hình 3D dựa theo hình hogwarts-school tôi vừa tạo trong folder images.
+Tên là Trường Hogwarts
+Thêm hiệu ứng thời tiết: nắng, mưa, tuyết.
+
+
+
+Prompt 3: 
+Tôi muốn tạo người do tôi điều khiển, di chuyển xung quanh căn nhà hoặc đi vào bên trong căn nhà.
+Người có hình dáng giống file goku.jpg
