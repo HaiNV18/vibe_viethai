@@ -1,4 +1,3 @@
-
 Hãy tạo cho tôi một trang Landing Page đơn giản bằng HTML, CSS (dùng Bootstrap qua CDN) và JavaScript. Trang web bao gồm các phần:
 
 Chủ đề: trang KFC bán thức ăn nhanh (gà rán, khoai tây chiên, nước ngọt...)
@@ -16,6 +15,8 @@ Footer: Thông tin bản quyền và liên hệ.
 Hãy lưu mã nguồn chính vào tệp index.html.
 
 Giao diện: màu chủ đạo là trắng (#f2f2f2) và đỏ (#f40022). Chỉ render ra file HTML CSS JavaScript, không dùng bất kỳ ngôn ngữ backend nào.
+
+Hình ảnh: sử dụng hình ảnh đơn giản, dung lượng thấp. Logo trong folder images.
 
 ==============
 
